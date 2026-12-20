@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // Compact toggle chip for the front-panel style buttons (Inst, Air, Auto,
 // Safe, 48V, Link). Same state tokens as the shell's Button so it reads as
@@ -17,9 +18,9 @@ BorderSurface {
   property bool available: true
   property bool led: true             // front-panel style status light
   property color ledColor: warn ? urgent : accent
-  property color foreground: Color.foreground
-  property color accent: Color.accent
-  property color urgent: Color.urgent
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
+  property color urgent: Commons.Color.urgent
   property string fontFamily: Style.font.family
 
   signal clicked()

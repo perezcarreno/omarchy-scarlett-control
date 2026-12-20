@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 
 // Firmware update banner. Only visible when there is something to say: an
 // update is available, the user is confirming, an update is running, or one
@@ -16,13 +17,13 @@ BorderSurface {
   readonly property color fg: panel.fg
   readonly property bool busy: stage === "running" || stage === "rebooting"
   readonly property bool failed: stage === "failed"
-  readonly property color tone: failed ? Color.urgent : Color.accent
+  readonly property color tone: failed ? Commons.Color.urgent : Commons.Color.accent
 
   onBusyChanged: if (!busy) statusDot.opacity = 1
   visible: stage !== "" || (fw.updateAvailable === true && !panel.fwDismissed)
   radius: Style.cornerRadius
   color: Util.alpha(tone, 0.10)
-  borderSpec: Border.controlSpec("selected", tone, Color.accent)
+  borderSpec: Border.controlSpec("selected", tone, Commons.Color.accent)
   implicitHeight: body.implicitHeight + Style.space(24)
 
   function versionText() {
@@ -120,7 +121,7 @@ BorderSurface {
       width: parent.width
       wrapMode: Text.WordWrap
       textFormat: Text.PlainText
-      color: root.failed ? Color.urgent : Qt.darker(root.fg, 1.25)
+      color: root.failed ? Commons.Color.urgent : Qt.darker(root.fg, 1.25)
       font.family: root.panel.fontFamily
       font.pixelSize: Style.font.caption
       text: {
@@ -157,7 +158,7 @@ BorderSurface {
       Rectangle {
         height: parent.height
         radius: Math.min(height / 2, Style.cornerRadius)
-        color: Color.accent
+        color: Commons.Color.accent
         width: root.stage === "rebooting" ? parent.width : parent.width * (root.panel.fwProgress.percent || 0) / 100
         Behavior on width { NumberAnimation { duration: 200; easing.type: Easing.OutCubic } }
       }

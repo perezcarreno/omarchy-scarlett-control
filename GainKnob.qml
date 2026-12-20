@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import qs.Commons
+import qs.Commons as Commons
 
 // A gain knob drawn the way the Scarlett front panel reads: an outer arc for
 // the gain position and an inner "halo" that lights with the live input level,
@@ -21,9 +22,9 @@ Item {
   property bool linked: false
   property bool interactive: true
 
-  property color foreground: Color.foreground
-  property color accent: Color.accent
-  property color urgent: Color.urgent
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
+  property color urgent: Commons.Color.urgent
   property string fontFamily: Style.font.family
 
   signal moved(int value)

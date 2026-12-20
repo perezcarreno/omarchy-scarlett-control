@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Horizontal peak meter with a short peak-hold tick. `db` is dBFS; colours
 // come from the theme (accent → urgent) so the meter follows theme switches.
@@ -8,9 +9,9 @@ Item {
 
   property real db: -120
   property bool active: true
-  property color foreground: Color.foreground
-  property color accent: Color.accent
-  property color urgent: Color.urgent
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
+  property color urgent: Commons.Color.urgent
 
   property real peakDb: -120
   readonly property real fraction: frac(db)

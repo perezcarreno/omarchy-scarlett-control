@@ -4,6 +4,7 @@ import Quickshell
 import Quickshell.Io
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "Model.js" as Model
 
 // Scarlett control center: bar icon + popup panel.
@@ -41,7 +42,7 @@ Panel {
   property bool fwDismissed: false
   readonly property bool updateAvailable: firmware.updateAvailable === true
 
-  readonly property color fg: bar ? bar.foreground : Color.foreground
+  readonly property color fg: bar ? bar.foreground : Commons.Color.foreground
   readonly property string fontFamily: bar ? bar.fontFamily : Style.font.family
   readonly property bool metering: opened && connected && meterValues.length > 0
   readonly property var meterIndex: Model.meterMap(controls)
@@ -254,7 +255,7 @@ Panel {
       : "Scarlett not connected"
     iconComponent: Component {
       DeviceGlyph {
-        foreground: root.bar ? root.bar.barForeground : Color.foreground
+        foreground: root.bar ? root.bar.barForeground : Commons.Color.foreground
         dim: !root.connected
         badge: root.updateAvailable || root.fwStage === "running" || root.fwStage === "rebooting"
         badgePulse: root.fwStage === "running" || root.fwStage === "rebooting"
@@ -942,7 +943,7 @@ Panel {
             wrapMode: Text.WordWrap
             textFormat: Text.PlainText
             text: root.lastError
-            color: Color.urgent
+            color: Commons.Color.urgent
             font.family: root.fontFamily
             font.pixelSize: Style.font.caption
           }

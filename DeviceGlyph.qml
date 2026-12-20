@@ -1,5 +1,6 @@
 import QtQuick
 import qs.Commons
+import qs.Commons as Commons
 
 // Line drawing of the 2i2 front panel: a body with two gain halos and the big
 // monitor knob. Scales from a 16 px bar icon up to the panel hero, and the two
@@ -7,8 +8,8 @@ import qs.Commons
 Item {
   id: root
 
-  property color foreground: Color.foreground
-  property color accent: Color.accent
+  property color foreground: Commons.Color.foreground
+  property color accent: Commons.Color.accent
   property real level1: 0
   property real level2: 0
   property bool dim: false
@@ -78,7 +79,7 @@ Item {
     y: (root.height - body.height) / 2 - height * 0.45
     color: root.accent
     border.width: Math.max(1, Math.round(width * 0.2))
-    border.color: Color.bar.background
+    border.color: Commons.Color.bar.background
     SequentialAnimation on opacity {
       running: root.badgePulse
       loops: Animation.Infinite

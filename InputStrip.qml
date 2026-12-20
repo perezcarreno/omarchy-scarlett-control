@@ -1,6 +1,7 @@
 import QtQuick
 import qs.Ui
 import qs.Commons
+import qs.Commons as Commons
 import "Model.js" as Model
 
 // One preamp channel: gain knob with level halo, meter, and the front-panel
@@ -28,8 +29,8 @@ BorderSurface {
   readonly property color fg: panel.fg
 
   radius: Style.cornerRadius
-  color: selectedInput ? Style.selectedFillFor(fg, Color.accent) : Style.normalFillFor(fg, Color.accent)
-  borderSpec: selectedInput ? Border.controlSpec("selected", fg, Color.accent) : Border.controlSpec("normal", fg, Color.accent)
+  color: selectedInput ? Style.selectedFillFor(fg, Commons.Color.accent) : Style.normalFillFor(fg, Commons.Color.accent)
+  borderSpec: selectedInput ? Border.controlSpec("selected", fg, Commons.Color.accent) : Border.controlSpec("normal", fg, Commons.Color.accent)
   implicitHeight: content.implicitHeight + Style.space(24)
 
   Behavior on color { ColorAnimation { duration: 120 } }
@@ -131,7 +132,7 @@ BorderSurface {
         checked: root.airIndex > 0
         // Presence lights like the other buttons; Drive warms towards urgent,
         // echoing the hardware's green → amber Air LED.
-        ledColor: root.airIndex === 2 ? Qt.tint(Color.accent, Util.alpha(Color.urgent, 0.6)) : Color.accent
+        ledColor: root.airIndex === 2 ? Qt.tint(Commons.Color.accent, Util.alpha(Commons.Color.urgent, 0.6)) : Commons.Color.accent
         fontFamily: root.panel.fontFamily
         foreground: root.fg
         tooltip: root.quad
@@ -177,7 +178,7 @@ BorderSurface {
       textFormat: Text.PlainText
       text: Model.AUTOGAIN_TEXT[root.autogainStatus] || ""
       visible: text !== "" && !root.autogain
-      color: /^Fail/.test(root.autogainStatus) ? Color.urgent : Qt.darker(root.fg, 1.3)
+      color: /^Fail/.test(root.autogainStatus) ? Commons.Color.urgent : Qt.darker(root.fg, 1.3)
       font.family: root.panel.fontFamily
       font.pixelSize: Style.font.caption
       elide: Text.ElideRight
